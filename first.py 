@@ -1,0 +1,21 @@
+def calculator():
+    # Simple calculator functions
+    ops = {'1': ('+', lambda x, y: x + y), 
+           '2': ('-', lambda x, y: x - y), 
+           '3': ('*', lambda x, y: x * y), 
+           '4': ('/', lambda x, y: x / y if y != 0 else "Error")}
+
+    while True:
+        choice = input("\nSelect 1(+), 2(-), 3(*), 4(/) or 'q' to quit: ").strip().lower()
+        if choice == 'q': break
+        if choice not in ops: continue
+
+        try:
+            n1 = float(input("Enter number 1: "))
+            n2 = float(input("Enter number 2: "))
+            print(f"Result: {ops[choice][1](n1, n2)}")
+        except ValueError:
+            print("Invalid input.")
+
+if __name__ == "__main__":
+    calculator()
